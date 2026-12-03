@@ -82,11 +82,6 @@ overrides:
   #   source-map-js < 1.2.2 (all via astro). Drop each once its parent ships
   #   a release that resolves it natively.
   qs: ^6.16.1
-  # body-parser 1.x < 1.20.9: DoS via trailing bytes after a compressed request
-  # body (GHSA-27r3-jxmh-p828). Dev-only via @lhci/cli -> express 4, which pins
-  # body-parser ~1.20.5 (even express 4.22.3), so no parent bump fixes it; the
-  # patch stays on the same 1.20 line. Drop once express resolves it natively.
-  body-parser@1: '>=1.20.9 <2'
   proxy-addr: ^2.0.8
   compression: ^1.8.2
   basic-ftp: ^6.2.4
@@ -110,3 +105,15 @@ overrides:
   # ships a release that resolves it natively.
   undici: ^8.12.2
   zod@4: ^4.6.6
+  # CVE fix: cross-spawn 7.0.6 allows command injection on Windows when
+  # spawning batch files (GHSA-ghv9-86vm-4v8m), fixed in 7.1.0. Dev-only via
+  # eslint, which asks for ^7.0.6 and has no newer release changing that.
+  cross-spawn@7: '>=7.1.0 <8'
+  # CVE fix: unbounded automatic pong responses exhaust memory (GHSA-37g9-w4hg-h9qr).
+  # Two majors are pulled in, so both need a selector: 7.x from lighthouse,
+  # 8.x from puppeteer-core -> lighthouse (both via @lhci/cli, dev-only).
+  ws@7: '>=7.5.14 <8'
+  ws@8: '>=8.23.0 <9'
+  # CVE fix: input sourcemap sourcesContent leak (GHSA-6jpm-p5cq-9q44), fixed in
+  # 5.51.3. Dev/build-only via html-minifier-next and vite.
+  terser@5: '>=5.51.3 <6'
